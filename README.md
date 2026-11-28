@@ -13,10 +13,13 @@
 | 夹钳转移易损物 | DexTacWAM · 2026.09 | 头部和右腕视觉与多指触觉进入世界模型，22 自由度 Sharpa 触觉手。资料明确该任务由右手完成。 | [代码](https://github.com/dextacwam/DexTacWAM) · [论文](https://arxiv.org/abs/2609.24976) · [MP4](https://dextacwam.github.io/static/videos/web/tasks/tongs.mp4) | 用手持夹钳转移小番茄，体现工具传力。难度高，公开触觉编码器和任务数据，世界模型与动作专家需重新训练。 |
 | 分离叠碗 | DexTacWAM · 2026.09 | 头部和右腕视觉与多指触觉进入世界模型，同上。 | [代码](https://github.com/dextacwam/DexTacWAM) · [MP4](https://dextacwam.github.io/static/videos/web/tasks/bowl_destack.mp4) | 右手分离顶层碗，其余一摞保持立稳。比需要另一只手稳住杯堆的 T-Rex 拆叠杯更符合单手要求。 |
 | 在手旋转与扰动恢复 | WM-Craftnet · CoRL 2026 | 论文实机系统使用腕部深度与触觉。Sharpa Wave 和 RealSense D405。 | [代码](https://github.com/sharpa-robotics/WM-Craftnet) · [项目](https://wmcraftnet.github.io/) · [实机扰动恢复 MP4](https://wmcraftnet.github.io/static/videos/real/corner_cube_robust_h264.mp4) | 展示受扰后恢复旋转。仓库随附 Z 轴权重对应本体状态和深度配置，复现实测触觉版本需要匹配权重或重训。 |
+| 精密插轴 | ViTacFormer · RSS 2026 | 腕部鱼眼、俯视立体相机与指尖高分辨率触觉用交叉注意力融合。实机平台配 Realman 双臂和 17 自由度 SharpaWave 开发版手，本任务只用右手持轴。 | [代码](https://github.com/RoboVerseOrg/ViTacFormer) · [论文](https://roboticsproceedings.org/rss22/p129.html) · [31.8 秒实机 MP4](https://roboverseorg.github.io/ViTacFormerPage/static/videos/peg_insertion/succ.mp4) | 自主从竖架取轴，沿斜台移到孔口，在视觉遮挡下完成 0.5 mm 间隙插入。作者在该工装上报告 10/10。Apache-2.0，公开训练、推理脚本和示例数据入口。插轴专用数据、权重和实机后端待核实，实机复现难度高。 |
 
-## 待补齐的任务
+## 待补齐的任务与对照
 
-- **精密插装**。VTAP 的主动掌先视觉定位、后触觉找孔，有 [实机 MP4](https://yuhao-zhou.com/vtap/static/videos/PIH-Final_.mp4) 和 [论文](https://arxiv.org/abs/2607.15448)。独立控制代码待核实。DEX-X 项目页所列插轴片段属于仿真。
+- **插装备选**。VTAP 适合研究主动掌先用视觉粗定位、再靠触觉找孔的方法，专用三指末端与控制代码仍是复现门槛。[实机 MP4](https://yuhao-zhou.com/vtap/static/videos/PIH-Final_.mp4) · [论文](https://arxiv.org/abs/2607.15448)。3DTouch（2026.11）在 UR7e 与 XHand 上做了插头对接和漏斗插入，用 RGB-D 与五指三维力阵列在统一坐标系表示接触。公开代码与可下载 Demo 待核实。[论文](https://arxiv.org/abs/2611.23961)。WiTac 电池插入由一只手稳住电池座，另一只手插入，适合作双手参考。[论文](https://arxiv.org/abs/2611.21057)
+- **单手开罐**。Contact-Grounded Policy（RSS 2026）用 Franka Panda、Allegro V5 与四枚 Digit360 实机旋开罐盖，输入包括双视角 RGB 与指尖触觉。比旋合灯泡更适合展示盖子松脱，但当前公开代码待核实，保留 UVTA 为螺纹任务首选。[论文](https://arxiv.org/abs/2603.05687) · [实机 MP4](https://contact-grounded-policy.github.io/static/videos/website%20jar%20task.mp4)
+- **指尖拨弦**。FACT（2026.10）明确用右手依次拨竖琴弦，按 10 根弦中发出清晰声音的数量计分。手不持外部工具，触觉调力效果可以直接听到。作者页暂未发布代码，单项视频地址本轮返回 404，已验证项目总片可以下载。[论文](https://arxiv.org/abs/2610.19155) · [总片 MP4](https://fact-1-0.github.io/videos/fact.mp4)
 - **柔性线材**。Touch2Trace 展示拇指和食指连续送线，部署使用触觉和本体状态，适合做触觉对照。[项目与视频](https://grmmtt.github.io/corl26-touch2trace/)
 - **双物在手轮转**。如果需要同时操控两个物体的独立展示，保留 Robot Synesthesia 的番茄与土豆轮转。[项目](https://yingyuan0414.github.io/visuotactile/) · [代码](https://github.com/YingYuan0414/in-hand-rotation)
 
