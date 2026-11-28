@@ -20,7 +20,8 @@
 - **插装备选**。VTAP 适合研究主动掌先用视觉粗定位、再靠触觉找孔的方法，专用三指末端与控制代码仍是复现门槛。[实机 MP4](https://yuhao-zhou.com/vtap/static/videos/PIH-Final_.mp4) · [论文](https://arxiv.org/abs/2607.15448)。3DTouch（2026.11）在 UR7e 与 XHand 上做了插头对接和漏斗插入，用 RGB-D 与五指三维力阵列在统一坐标系表示接触。公开代码与可下载 Demo 待核实。[论文](https://arxiv.org/abs/2611.23961)。WiTac 电池插入由一只手稳住电池座，另一只手插入，适合作双手参考。[论文](https://arxiv.org/abs/2611.21057)
 - **单手开罐**。Contact-Grounded Policy（RSS 2026）用 Franka Panda、Allegro V5 与四枚 Digit360 实机旋开罐盖，输入包括双视角 RGB 与指尖触觉。比旋合灯泡更适合展示盖子松脱，但当前公开代码待核实，保留 UVTA 为螺纹任务首选。[论文](https://arxiv.org/abs/2603.05687) · [实机 MP4](https://contact-grounded-policy.github.io/static/videos/website%20jar%20task.mp4)
 - **指尖拨弦**。FACT（2026.10）明确用右手依次拨竖琴弦，按 10 根弦中发出清晰声音的数量计分。手不持外部工具，触觉调力效果可以直接听到。作者页暂未发布代码，单项视频地址本轮返回 404，已验证项目总片可以下载。[论文](https://arxiv.org/abs/2610.19155) · [总片 MP4](https://fact-1-0.github.io/videos/fact.mp4)
-- **柔性线材**。Touch2Trace 展示拇指和食指连续送线，部署使用触觉和本体状态，适合做触觉对照。[项目与视频](https://grmmtt.github.io/corl26-touch2trace/)
+- **柔性线材**。Touch2Trace 仍是单手连续送线的演示代表，部署使用触觉和本体状态。[项目与视频](https://grmmtt.github.io/corl26-touch2trace/)。如果要研究线材入孔，可用 WireFishing-M（2025）的公开数据做起点。它用 Franka Panda、Allegro Hand 和 DIGIT 记录七种线材穿入透明 L 形管，提供同步多视角 RGB、触觉和机器人状态。采集包含人工引导及随机轨迹，常规试验保持手指抓握指令固定，适合做感知与数据对照。[论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12547867/) · [数据](https://data.mendeley.com/datasets/64dsrcnhst/1)
+- **掌内轴向平移**。VibeAct（2026.06）用 xArm7 与 LEAP Hand，在机械臂固定时靠多指交替换接触点，把盒子或罐子沿其长轴在手中送进或收回。控制观测含固定相机点云、本体状态与压电麦克风估计的逐指接触和滑移。两段实机 MP4 已核验下载，公开代码和权重仍待核实。[论文](https://arxiv.org/abs/2606.27344) · [盒子送进 MP4](https://vibeact.github.io/assets/task_compressed/real/box_feed.mp4) · [罐子收回 MP4](https://vibeact.github.io/assets/task_compressed/real/can_retract.mp4)
 - **双物在手轮转**。如果需要同时操控两个物体的独立展示，保留 Robot Synesthesia 的番茄与土豆轮转。[项目](https://yingyuan0414.github.io/visuotactile/) · [代码](https://github.com/YingYuan0414/in-hand-rotation)
 
 优先复现顺序：UVTA 拨动开关、DEX-X 刮板调姿与擦拭、UVTA 滴管移液。表中难度与优先级来自公开资料，尚无本地实机复现结果。
